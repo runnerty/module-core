@@ -95,15 +95,10 @@ class Notifier {
     }
   }
 
+  // Unique id of the notifier instance. The value used to be returned from inside the randomBytes callback, so it
+  // was always undefined (and an error could not be caught).
   async getUid() {
-    crypto.randomBytes(16, (err, buffer) => {
-      if (err) {
-        this.logger.log('error', `setUid Notifier: ${err}`);
-        throw new Error(`setUid Notifier: ${err}`);
-      } else {
-        return this.id + '_' + buffer.toString('hex');
-      }
-    });
+    return this.id + '_' + crypto.randomBytes(16).toString('hex');
   }
 }
 
