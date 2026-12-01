@@ -36,6 +36,19 @@ describe('output order and filter', () => {
     );
   });
 
+  it('$or compares rows by value: equal rows are returned once', async () => {
+    const duplicated = [
+      { name: 'a', tags: ['x', 'y'] },
+      { name: 'a', tags: ['x', 'y'] },
+      { name: 'b', tags: ['x'] }
+    ];
+    const res = await executor.applyOuputFilter({ $or: [{ name: 'a' }, { name: 'b' }] }, duplicated);
+    assert.deepEqual(res, [
+      { name: 'a', tags: ['x', 'y'] },
+      { name: 'b', tags: ['x'] }
+    ]);
+  });
+
   it('$and applies every condition and values are interpreted', async () => {
     const res = await executor.applyOuputFilter({ $and: [{ kind: 'x' }, { size: { $lt: '@ROUND(1.6)' } }] }, rows);
     assert.deepEqual(
