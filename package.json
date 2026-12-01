@@ -1,6 +1,6 @@
 {
   "name": "@runnerty/module-core",
-  "version": "3.1.3",
+  "version": "3.1.4",
   "description": "Runnerty module core classes",
   "author": "Runnerty Tech",
   "license": "MIT",
@@ -27,9 +27,9 @@
   },
   "homepage": "https://github.com/runnerty/module-core#readme",
   "dependencies": {
-    "@runnerty/interpreter-core": "~3.1.2",
+    "@runnerty/interpreter-core": "~3.1.3",
     "json-stringify-safe": "~5.0.1",
-    "lodash": "~4.17.21",
+    "lodash": "~4.18.1",
     "millisecond": "~0.1.2"
   },
   "devDependencies": {
@@ -37,5 +37,10 @@
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "prettier": "^3.3.3"
-  }
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "src/"
+  ]
 }
